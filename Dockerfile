@@ -41,23 +41,12 @@ RUN /home/agent/.cargo/bin/rustup target add \
     /home/agent/.cargo/bin/cargo install --git https://github.com/rust-lang/mdBook.git mdbook
 
 ### Maki.sh ###
-#RUN curl -fsSL https://maki.sh/install.sh | sh
-
-### Semble ###
-#RUN /usr/local/bin/uv tool install semble
-
-### CodeGraph ###
-#RUN /usr/bin/npm install -g @colbymchenry/codegraph
+RUN curl -fsSL https://maki.sh/install.sh | MAKI_DISABLE_UPDATE=1 GITHUB_TOKEN="" GH_TOKEN="" sh
 
 ### Playwright ###
-#RUN /usr/bin/npm install -g playwright@latest && npx playwright install --with-deps chromium
-
-### Camofox Browser ###
-#RUN /usr/bin/npm install -g camofox-browser@latest
+RUN /usr/bin/npm install -g playwright@latest && npx playwright install --with-deps chromium
 
 ### Amend PATH
 ENV PATH="/home/agent/.local:$PATH"
 ENV PATH="/home/agent/.local/bin:$PATH"
 ENV PATH="/home/agent/.cargo/bin:$PATH"
-#ENV NODE_PATH="/usr/local/share/npm-global/lib/node_modules"
-
