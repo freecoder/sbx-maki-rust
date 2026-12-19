@@ -8,13 +8,9 @@ RUN apt-get update && apt-get upgrade -y && apt-get install -y --no-install-reco
     build-essential \
     fd-find \
     ripgrep \
-    curl \
     btop \
     git \
     vim \
-    nodejs \
-    npm \
-    golang-go \
     python3 \
     python3-pip \
     python3-venv \
@@ -28,10 +24,6 @@ RUN apt-get update && apt-get upgrade -y && apt-get install -y --no-install-reco
     libgtk-3-0t64 \
     && /usr/bin/ln -sf /usr/bin/fdfind /usr/local/bin/fd \
     && apt-get clean && rm -rf /var/lib/apt/lists/*
-
-### UV ###
-ENV UV_INSTALL_DIR=/usr/local/bin
-RUN curl -LsSf https://astral.sh/uv/install.sh | sh
 
 WORKDIR /home/agent
 USER agent
@@ -67,6 +59,6 @@ RUN /usr/bin/npm install -g camofox-browser@latest
 ENV PATH="/home/agent/.local:$PATH"
 ENV PATH="/home/agent/.local/bin:$PATH"
 ENV PATH="/home/agent/.cargo/bin:$PATH"
-ENV NODE_PATH="/usr/local/lib/node_modules"
+ENV NODE_PATH="/usr/local/share/npm-global/lib/node_modules"
 
 ENTRYPOINT ["maki"]
