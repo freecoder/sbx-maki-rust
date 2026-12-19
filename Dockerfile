@@ -61,4 +61,3 @@ ENV PATH="/home/agent/.local/bin:$PATH"
 ENV PATH="/home/agent/.cargo/bin:$PATH"
 #ENV NODE_PATH="/usr/local/share/npm-global/lib/node_modules"
 
-ENTRYPOINT ["maki"]
